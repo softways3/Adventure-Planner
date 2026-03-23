@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adventure Trip Planner | Find Your Perfect Getaway</title>
+    <meta name="description" content="AI-powered adventure trip planner that suggests personalized vacations based on your interests and budget">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div class="loader">
+        <div class="compass">
+            <div class="compass-arrow"></div>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">
+            <img src="assets/logo2.jpg" alt="Adventure Planner Logo">
+            <h1>Adventure<span>Planner</span></h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#plan" class="nav-link">Plan Trip</a></li>
+                <li><a href="#destinations" class="nav-link">Destinations</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content animate__animated animate__fadeIn">
+                <h2>Discover Your Next Adventure</h2>
+                <p>Let AI craft your perfect getaway based on your unique travel style</p>
+                <div class="cta-buttons">
+                    <a href="#plan" class="cta-button primary">Start Planning</a>
+                    <a href="#destinations" class="cta-button secondary">Explore Destinations</a>
+                </div>
+            </div>
+            <div class="scroll-down">
+                <span>Scroll Down</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </section>
+
+        <!-- Trip Planner Section -->
+        <section id="plan" class="trip-planner">
+            <div class="section-header">
+                <h2>Plan Your Perfect Trip</h2>
+                <p>Tell us your preferences and we'll suggest amazing adventures</p>
+            </div>
+            <form id="trip-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="interest"><i class="fas fa-mountain"></i> Adventure Type</label>
+                        <select id="interest" required>
+                            <option value="">Select your interest</option>
+                            <option value="hiking">Hiking/Trekking</option>
+                            <option value="beach">Beach Vacation</option>
+                            <option value="cultural">Cultural Exploration</option>
+                            <option value="wildlife">Wildlife Safari</option>
+                            <option value="extreme">Extreme Sports</option>
+                            <option value="roadtrip">Road Trips</option>
+                            <option value="spiritual">Spiritual Retreats</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="budget"><i class="fas fa-wallet"></i> Budget Range</label>
+                        <select id="budget" required>
+                            <option value="">Select your budget</option>
+                            <option value="low">Budget ($500-$1000)</option>
+                            <option value="medium">Comfort ($1000-$3000)</option>
+                            <option value="high">Luxury ($3000+)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="duration"><i class="fas fa-calendar-alt"></i> Trip Duration</label>
+                        <select id="duration" required>
+                            <option value="">Select duration</option>
+                            <option value="short">Weekend (2-3 days)</option>
+                            <option value="medium">1 Week</option>
+                            <option value="long">2 Weeks+</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="season"><i class="fas fa-sun"></i> Preferred Season</label>
+                        <select id="season" required>
+                            <option value="">Select season</option>
+                            <option value="summer">Summer</option>
+                            <option value="winter">Winter</option>
+                            <option value="spring">Spring</option>
+                            <option value="autumn">Autumn</option>
+                            <option value="monsoon">Monsoon</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="group-size"><i class="fas fa-users"></i> Group Size</label>
+                    <select id="group-size">
+                        <option value="">Any</option>
+                        <option value="solo">Solo</option>
+                        <option value="couple">Couple</option>
+                        <option value="family">Family (3-5)</option>
+                        <option value="group">Group (6+)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="submit-button">
+                    <span>Find My Adventure</span>
+                    <i class="fas fa-search"></i>
+                </button>
+            </form>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results" class="results-section">
+            <div class="section-header">
+                <h2>Your Recommended Adventures</h2>
+                <div class="results-filter">
+                    <button id="sort-price" class="filter-button">Sort by Price</button>
+                    <button id="sort-rating" class="filter-button active">Sort by Rating</button>
+                    <button id="sort-duration" class="filter-button">Sort by Duration</button>
+                </div>
+            </div>
+            <div class="results-container" id="results-container">
+                <!-- Results populated by JavaScript -->
+            </div>
+            <div class="pagination">
+                <button id="prev-page" disabled><i class="fas fa-chevron-left"></i></button>
+                <span id="page-info">Page 1 of 3</span>
+                <button id="next-page"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </section>
+
+        <!-- Popular Destinations -->
+        <section id="destinations" class="popular-destinations">
+            <div class="section-header">
+                <h2>Explore Our Top Destinations</h2>
+                <p>Handpicked adventures from around the world</p>
+            </div>
+            <div class="destinations-grid">
+                <!-- Destination cards will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials">
+            <div class="section-header">
+                <h2>Traveler Stories</h2>
+                <p>What our adventurers say about their experiences</p>
+            </div>
+            <div class="testimonial-carousel">
+                <div class="testimonial active">
+                    <div class="quote">"The Himalayan trek suggested by Adventure Planner was life-changing! Perfectly matched my fitness level and budget."</div>
+                    <div class="author">
+                        <img src="assets/user1.jpg" alt="Sarah K.">
+                        <div>
+                            <h4>Sarah K.</h4>
+                            <span>Adventure Enthusiast</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="quote">"Our family beach vacation in Goa was perfectly planned. The kids loved the activities suggested by the AI!"</div>
+                    <div class="author">
+                        <img src="assets/user2.png" alt="Rajesh P.">
+                        <div>
+                            <h4>Rajesh P.</h4>
+                            <span>Family Traveler</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="dots">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="about-content">
+                <h2>Our Story</h2>
+                <p>Adventure Planner was born from a passion for travel and technology. Our AI algorithms analyze thousands of data points to match you with perfect adventures based on your unique preferences.</p>
+                <div class="stats">
+                    <div class="stat">
+                        <span class="number" data-count="12500">0</span>
+                        <span class="label">Trips Planned</span>
+                    </div>
+                    <div class="stat">
+                        <span class="number" data-count="87">0</span>
+                        <span class="label">Countries Covered</span>
+                    </div>
+                    <div class="stat">
+                        <span class="number" data-count="96">0</span>
+                        <span class="label">% Satisfaction</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">
+                <img src="assets/ourteam.jpg" alt="Our Team">
+            </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section class="newsletter">
+            <div class="newsletter-content">
+                <h3>Get Adventure Tips</h3>
+                <p>Subscribe to our newsletter for monthly travel inspiration</p>
+                <form id="newsletter-form">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit">Subscribe <i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Chatbot Widget -->
+        <div class="chatbot-container" id="chatbot-container">
+            <div class="chatbot-header">
+                <div class="chatbot-avatar">
+                    <img src="assets/chatbot.jpg" alt="Adventure Bot">
+                    <div class="status-indicator"></div>
+                </div>
+                <div class="chatbot-info">
+                    <h3>Adventure Assistant</h3>
+                    <p>Online</p>
+                </div>
+                <div class="chatbot-actions">
+                    <button id="minimize-chatbot"><i class="fas fa-minus"></i></button>
+                    <button id="close-chatbot"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+            <div class="chatbot-messages" id="chatbot-messages">
+                <!-- Messages will be populated by JavaScript -->
+            </div>
+            <div class="chatbot-input">
+                <div class="quick-replies" id="quick-replies">
+                    <!-- Quick replies will be populated by JavaScript -->
+                </div>
+                <div class="input-container">
+                    <input type="text" id="user-input" placeholder="Type your question...">
+                    <button id="send-message"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+        <button class="chatbot-toggle" id="chatbot-toggle">
+            <img src="assets/chatbot.jpg" alt="Chat with us">
+            <span class="notification-badge">1</span>
+        </button>
+    </main>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section about">
+                <img src="assets/goabeach.jpg" alt="Adventure Planner" class="footer-logo">
+                <p>Making adventure travel planning effortless through AI-powered personalization.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#plan">Plan Trip</a></li>
+                    <li><a href="#destinations">Destinations</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section contact">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Adventure St, Mountain View, CA</p>
+                <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                <p><i class="fas fa-envelope"></i> hello@adventureplanner.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Adventure Planner. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <!-- Google Maps API -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB_86LJFSgvi0ELriyubCaK7t8J9wsaeac&libraries=places&callback=initMap" async defer></script>
+</body>
+</html>
